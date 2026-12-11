@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>高成智多星｜行銷資料</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root {
+    --navy: #1b2a4a; --navy-2: #2a3d66; --gold: #c9a227; --bg: #f4f2ec;
+    --card: #fff; --text: #1d2433; --muted: #6b7280; --line: #e6e2d8;
+    --ok: #1f7a4d; --warn: #9a6b00; --bad: #a33a3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .top { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff;
+    padding: calc(14px + env(safe-area-inset-top)) 18px 14px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .04em; }
+  .mark { color: var(--gold); font-size: 18px; }
+  .who { font-size: 12px; opacity: .8; text-align: right; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .state { text-align: center; padding: 36px 22px; }
+  .state .icon { font-size: 40px; margin-bottom: 10px; }
+  .state h2 { margin: 0 0 8px; font-size: 19px; }
+  .state p { margin: 0 0 6px; color: var(--muted); line-height: 1.7; font-size: 14px; }
+  h1.section { font-size: 15px; color: var(--muted); font-weight: 600; margin: 22px 4px 10px; letter-spacing: .05em; }
+  h1.section:first-child { margin-top: 4px; }
+  .item { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+  .item:active { background: #faf8f3; }
+  .item .badge { flex: none; width: 42px; height: 42px; border-radius: 10px; background: var(--navy); color: var(--gold);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .item .t { font-weight: 600; font-size: 15px; }
+  .item .d { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.5; }
+  .item .chev { margin-left: auto; color: #b8b2a3; font-size: 20px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+  input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; -webkit-user-select: text; user-select: text; }
+  input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  .btn { display: inline-block; width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 10px;
+    background: var(--navy); color: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--line); width: auto; padding: 10px 20px; }
+  .btn:disabled { opacity: .5; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 14px; }
+  .err { color: var(--bad); font-size: 13px; margin-top: 10px; min-height: 1em; }
+  .pill { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
+  .pill.warn { background: #fff3cd; color: var(--warn); } .pill.bad { background: #f8e1e1; color: var(--bad); }
+  .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--navy); border-radius: 50%;
+    animation: spin .8s linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .notice { font-size: 12px; color: var(--muted); text-align: center; margin-top: 22px; line-height: 1.6; }
+
+  .viewer { position: fixed; inset: 0; z-index: 20; background: #2b2b2b; display: flex; flex-direction: column; }
+  .viewer[hidden] { display: none; }
+  .vbar { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+  .vbar button { background: transparent; border: 0; color: #fff; font: inherit; font-size: 15px; padding: 6px 8px; cursor: pointer; }
+  .vbar .vt { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pages { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px 0 40px; }
+  .pages canvas { display: block; width: 100%; max-width: 900px; margin: 0 auto 12px; background: #fff; pointer-events: none; }
+  .pages .state { color: #ddd; } .pages .state p { color: #bbb; }
+</style>
+</head>
+<body oncontextmenu="return false">
+<header class="top">
+  <div class="brand"><span class="mark">★</span><span id="brand">高成智多星</span></div>
+  <div class="who" id="who"></div>
+</header>
+<main id="app"><div class="card state"><div class="spinner"></div><p>驗證身份中…</p></div></main>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="vbar"><button id="back" type="button">‹ 返回</button><div class="vt" id="vtitle"></div></div>
+  <div class="pages" id="pages"></div>
+</div>
+
+<script>
+/* ================== 部署前請修改這兩個值 ================== */
+const CONFIG = {
+  LIFF_ID: '2013137709-KwSOG7Jq',
+  API_URL: 'https://script.google.com/macros/s/AKfycbw_JcN0sg_Sv1SiD-iNj9NP7djAtghVNDmvNTyfEUkdZXwxpcP8TFnAUn9n6a9qiZhn/exec',
+};
+/* ========================================================= */
+
+const params = new URLSearchParams(location.search);
+const DEMO = params.get('demo'); // 本機預覽：?demo=new | pending | active | revoked
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let idToken = '';
+let me = null;
+
+/* ---------- 啟動與登入 ---------- */
+async function boot() {
+  try {
+    if (DEMO) { idToken = 'demo'; return refresh(); }
+    if (CONFIG.LIFF_ID.startsWith('請填') || CONFIG.API_URL.startsWith('請填')) {
+      return state('⚙️', '尚未完成設定', '請在 index.html 填入 LIFF_ID 與 API_URL。');
+    }
+    await liff.init({ liffId: CONFIG.LIFF_ID });
+    if (!liff.isLoggedIn()) return login();
+    const dec = liff.getDecodedIDToken();
+    if (!dec || dec.exp * 1000 < Date.now() + 60000) return relogin();
+    idToken = liff.getIDToken();
+    sessionStorage.removeItem('zds_relogin');
+    await refresh();
+  } catch (e) {
+    state('⚠️', '無法開啟', esc(e.message || e) + '<br>請從「高成智多星」官方帳號的選單重新開啟。');
+  }
+}
+function login() { liff.login({ redirectUri: location.href }); }
+function relogin() {
+  const n = +(sessionStorage.getItem('zds_relogin') || 0);
+  if (n >= 2) return state('⚠️', '登入失敗', '請關閉此頁，再從官方帳號選單重新開啟。');
+  sessionStorage.setItem('zds_relogin', n + 1);
+  try { liff.logout(); } catch (_) {}
+  login();
+}
+
+async function api(action, data = {}) {
+  if (DEMO) return demoApi(action, data);
+  const res = await fetch(CONFIG.API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, idToken, ...data }),
+  });
+  const j = await res.json();
+  if (!j.ok) {
+    if (j.error === 'TOKEN_INVALID') { relogin(); throw new Error('登入已過期，重新登入中…'); }
+    const err = new Error(j.error); err.code = j.error; throw err;
+  }
+  return j;
+}
+
+/* ---------- 畫面 ---------- */
+function state(icon, title, html, extra = '') {
+  $('app').innerHTML = `<div class="card state"><div class="icon">${icon}</div><h2>${title}</h2><p>${html}</p>${extra}</div>`;
+}
+const reloadBtn = `<button class="btn ghost" type="button" onclick="refresh()">重新整理</button>`;
+
+async function refresh() {
+  $('app').innerHTML = `<div class="card state"><div class="spinner"></div><p>讀取中…</p></div>`;
+  try {
+    me = await api('me');
+    $('brand').textContent = me.brand || '高成智多星';
+    $('who').innerHTML = esc(me.profile.realName || me.profile.lineName || '');
+    ({ new: showApply, pending: showPending, active: showList, expired: showExpired, revoked: showRevoked }[me.access] || showRevoked)();
+  } catch (e) {
+    state('⚠️', '連線失敗', esc(e.message), reloadBtn);
+  }
+}
+
+function showApply() {
+  $('app').innerHTML = `
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:19px">申請查看行銷資料</h2>
+      <p class="hint" style="margin:0">此內容僅限在職同仁。送出後由管理員審核，通過即可查看。</p>
+      <form id="f">
+        <label for="rn">真實姓名 *</label>
+        <input id="rn" maxlength="30" autocomplete="name" required>
+        <label for="dp">部門／單位</label>
+        <input id="dp" maxlength="30" placeholder="例：業務一部">
+        <div class="err" id="ferr"></div>
+        <button class="btn" id="fb">送出申請</button>
+      </form>
+      <p class="hint">送出即表示您同意：資料僅供內部使用，畫面皆帶有您的姓名浮水印，並會記錄存取時間。</p>
+    </div>`;
+  $('f').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const realName = $('rn').value.trim();
+    if (!realName) return ($('ferr').textContent = '請填寫真實姓名');
+    $('fb').disabled = true; $('ferr').textContent = '';
+    try {
+      me = await api('apply', { realName, dept: $('dp').value.trim() });
+      $('who').textContent = me.profile.realName;
+      showPending();
+    } catch (e) {
+      $('ferr').textContent = e.message; $('fb').disabled = false;
+    }
+  };
+}
+function showPending() {
+  state('⏳', '申請已送出', `${esc(me.profile.realName)}，您好<br>管理員核准後即可查看資料，屆時請再點一次選單。`, reloadBtn);
+}
+function showExpired() {
+  state('📅', '存取期限已到', '您的資料存取期限已結束。<br>如需延長，請聯絡管理員。', reloadBtn);
+}
+function showRevoked() {
+  state('🔒', '目前沒有存取權限', '您的帳號目前未開放查看此內容。<br>如有疑問請聯絡管理員。');
+}
+
+async function showList() {
+  $('app').innerHTML = `<div class="card state"><div class="spinner"></div><p>讀取資料清單…</p></div>`;
+  try {
+    const { items } = await api('list');
+    if (!items.length) return state('📭', '目前沒有資料', '本月資料尚未上架，請稍後再來。', reloadBtn);
+    let html = '', month = null;
+    for (const it of items) {
+      if (it.month !== month) { month = it.month; html += `<h1 class="section">${esc(month || '其他')}</h1>`; }
+      html += `<button class="item" type="button" data-id="${esc(it.id)}" data-title="${esc(it.title)}">
+        <span class="badge">${esc(shortMonth(it.month))}</span>
+        <span><div class="t">${esc(it.title)}</div>${it.desc ? `<div class="d">${esc(it.desc)}</div>` : ''}</span>
+        <span class="chev">›</span></button>`;
+    }
+    html += `<p class="notice">內部機密資料，畫面已加註您的姓名浮水印，<br>請勿截圖、轉傳或對外提供。</p>`;
+    $('app').innerHTML = html;
+    $('app').querySelectorAll('.item').forEach((b) => (b.onclick = () => openViewer(b.dataset.id, b.dataset.title)));
+  } catch (e) {
+    if (e.code === 'NO_ACCESS') return refresh();
+    state('⚠️', '讀取失敗', esc(e.message), reloadBtn);
+  }
+}
+function shortMonth(m) { const r = String(m || '').match(/(\d{1,2})\D*$/); return r ? +r[1] + '月' : '★'; }
+
+/* ---------- 檢視器（Canvas + 浮水印） ---------- */
+$('back').onclick = closeViewer;
+function closeViewer() { $('viewer').hidden = true; $('pages').innerHTML = ''; document.body.style.overflow = ''; }
+
+async function openViewer(id, title) {
+  $('vtitle').textContent = title;
+  $('pages').innerHTML = `<div class="state"><div class="spinner"></div><p>載入中…</p></div>`;
+  $('viewer').hidden = false; document.body.style.overflow = 'hidden';
+  try {
+    const f = await api('file', { id });
+    const bytes = Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0));
+    const mark = `${f.watermark}｜${stamp()}`;
+    $('pages').innerHTML = '';
+    if (f.mime === 'application/pdf') await renderPdf(bytes, mark);
+    else await renderImage(new Blob([bytes], { type: f.mime }), mark);
+  } catch (e) {
+    if (e.code === 'NO_ACCESS') { closeViewer(); return refresh(); }
+    $('pages').innerHTML = `<div class="state"><p>${esc(e.message)}</p></div>`;
+  }
+}
+
+function newCanvas(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  $('pages').appendChild(c); return c;
+}
+
+async function renderImage(blob, mark) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error('圖片無法顯示')); i.src = url; });
+    const scale = Math.min(1, 2400 / img.naturalWidth);
+    const c = newCanvas(Math.round(img.naturalWidth * scale), Math.round(img.naturalHeight * scale));
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    watermark(ctx, c.width, c.height, mark);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function renderPdf(bytes, mark) {
+  const pdfjsLib = await loadPdfJs();
+  const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+  const targetW = Math.min(900, $('pages').clientWidth || window.innerWidth) * Math.min(2, window.devicePixelRatio || 1);
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p);
+    const vp0 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: targetW / vp0.width });
+    const c = newCanvas(Math.round(vp.width), Math.round(vp.height));
+    const ctx = c.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    watermark(ctx, c.width, c.height, mark);
+  }
+}
+
+let pdfJsPromise = null;
+function loadPdfJs() {
+  if (!pdfJsPromise) pdfJsPromise = new Promise((ok, bad) => {
+    const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+    const s = document.createElement('script');
+    s.src = base + 'pdf.min.js';
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; ok(window.pdfjsLib); };
+    s.onerror = () => bad(new Error('PDF 元件載入失敗'));
+    document.head.appendChild(s);
+  });
+  return pdfJsPromise;
+}
+
+function watermark(ctx, w, h, text) {
+  const fs = Math.max(14, Math.round(Math.min(w, 1600) / 26));
+  ctx.save();
+  ctx.font = `600 ${fs}px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
+  ctx.fillStyle = 'rgba(128,128,128,0.26)';
+  ctx.textBaseline = 'middle';
+  ctx.translate(w / 2, h / 2);
+  ctx.rotate(-Math.PI / 7);
+  const gapX = ctx.measureText(text).width + fs * 3;
+  const gapY = fs * 5;
+  const R = Math.hypot(w, h) / 2 + gapX;
+  let row = 0;
+  for (let y = -R; y < R; y += gapY, row++) {
+    for (let x = -R + (row % 2 ? gapX / 2 : 0); x < R; x += gapX) ctx.fillText(text, x, y);
+  }
+  ctx.restore();
+}
+
+function stamp() {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ---------- 本機預覽用的假資料（?demo=active 等） ---------- */
+function demoApi(action, data) {
+  const access = ['new', 'pending', 'active', 'expired', 'revoked'].includes(DEMO) ? DEMO : 'active';
+  const profile = { realName: access === 'new' ? '' : '王小明', dept: '業務一部', lineName: 'Ming' };
+  if (action === 'me') return { ok: true, access, profile, brand: '高成智多星' };
+  if (action === 'apply') return { ok: true, access: 'pending', profile: { ...profile, realName: data.realName, dept: data.dept }, brand: '高成智多星' };
+  if (action === 'list') return { ok: true, items: [
+    { id: 'a', month: '2026/12', title: '12 月主打方案簡報', desc: '年終檔期話術與價格表' },
+    { id: 'b', month: '2026/12', title: '年終活動 DM', desc: 'A4 直式，可列印' },
+    { id: 'c', month: '2026/11', title: '11 月成交案例整理', desc: '' },
+  ] };
+  if (action === 'file') {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    x.fillStyle = '#1b2a4a'; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = '#c9a227'; x.font = 'bold 84px sans-serif'; x.fillText('12 月主打方案', 90, 260);
+    x.fillStyle = '#fff'; x.font = '44px sans-serif';
+    ['・年終限定優惠 8 折', '・指定方案加贈顧問服務', '・活動期間 12/1 – 12/31'].forEach((t, i) => x.fillText(t, 90, 420 + i * 90));
+    return { ok: true, title: '示範', mime: 'image/png', data: c.toDataURL('image/png').split(',')[1], watermark: '王小明｜業務一部' };
+  }
+  throw new Error('UNKNOWN_ACTION');
+}
+
+boot();
+</script>
+</body>
+</html>
